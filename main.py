@@ -1,19 +1,25 @@
-#### Fonction secondaire
+"""Vérification de palindromes (avec désaccentuation et nettoyage)."""
 
 
 def ispalindrome(p):
-
-    # votre code ici
-    
-    return False
-
-#### Fonction principale
+    """Retourne True si la chaîne p est un palindrome, False sinon."""
+    table = str.maketrans({
+        "à": "a", "â": "a", "ä": "a",
+        "ç": "c",
+        "é": "e", "è": "e", "ê": "e", "ë": "e",
+        "î": "i", "ï": "i",
+        "ô": "o", "ö": "o",
+        "ù": "u", "û": "u", "ü": "u",
+        "ÿ": "y",
+        "œ": "oe", "æ": "ae",
+    })
+    p = p.lower().translate(table)
+    p = "".join(ch for ch in p if ch.isalnum())
+    return p == p[::-1]
 
 
 def main():
-
-    # vos appels à la fonction secondaire ici
-
+    """Teste ispalindrome sur quelques exemples."""
     for s in ["radar", "kayak", "level", "rotor", "civique", "deifie"]:
         print(s, ispalindrome(s))
 
